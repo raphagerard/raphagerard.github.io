@@ -1,0 +1,130 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robotic Arm Kinematics &amp; Control | Rapha Gerard</title>
+<meta name="description" content="A mechatronics case study on inverse kinematics, workspace mapping, and Arduino servo control.">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="index.html" aria-label="Rapha Gerard home">RG<span>.</span></a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation">?</button>
+<div id="links">
+<a href="index.html">Home</a>
+<a href="projects.html">Projects</a>
+<a href="leadership.html">Leadership</a>
+<a href="assets/resume.pdf">Resume</a>
+<a href="mailto:rgerard4544@floridapoly.edu">Contact</a>
+</div>
+</nav>
+</header>
+
+<main id="main">
+
+<section class="wrap section project-hero">
+<a class="back" href="projects.html">← All Projects</a>
+<p class="eyebrow">Mechatronics Systems / Team Project / March 2026</p>
+<h1>Robotic Arm <span>Kinematics &amp; Control</span></h1>
+<p class="intro">My team worked on an Arduino-controlled robot arm for a miniature basketball game. My part was figuring out which servo angles would put the claw at a target, mapping the points it could reach in MATLAB, and writing a Part B sketch to explore how to send those angles to the arm.</p>
+<div class="tags"><span>Inverse Kinematics</span><span>MATLAB</span><span>Arduino</span><span>Servo Control</span></div>
+</section>
+
+<div class="wrap case-layout">
+<aside aria-label="Case study sections">
+<a href="#system">The Project</a>
+<a href="#kinematics">Working Out the Angles</a>
+<a href="#workspace">Mapping the Workspace</a>
+<a href="#control">Putting It on the Robot</a>
+<a href="#lessons">What I’d Change</a>
+<a href="#files">Project Files</a>
+</aside>
+
+<div class="case-body">
+
+<section id="system">
+<h2>The Project</h2>
+<p>The assignment was to build a robot that could play an automated 90-second scoring game. The idea was for a sensor to detect a ball at the starting position, then for the arm to pick it up and move it toward the basket. That gave me a concrete reason to work out the kinematics. The pickup and drop-off points both had to be within reach, and the arm needed usable servo commands for each one.</p>
+<figure class="analysis-figure">
+<a href="assets/robotic-arm/Picture1.webp">
+<img src="assets/robotic-arm/Picture1.webp" alt="Robot arm, Arduino, breadboard, ball, and miniature basketball fixture" loading="lazy">
+</a>
+<figcaption>The team’s physical setup, with the arm on the right and the ball and scoring fixture on the left.</figcaption>
+</figure>
+</section>
+
+<section id="kinematics">
+<h2>Working Out the Angles</h2>
+<p>I started by drawing the arm’s linkage and labeling the link lengths, the two driving angles, and the claw position. Inverse kinematics worked backward from the target. Given the coordinates where I wanted the claw to go, I needed to figure out what angles would get it there.</p>
+<figure class="analysis-figure">
+<a href="assets/robotic-arm/Figure1.webp">
+<img src="assets/robotic-arm/Figure1.webp" alt="Linkage sketch showing the link lengths, driving angles, and target coordinates" loading="lazy">
+</a>
+<figcaption>I used this sketch to keep the coordinate directions, link lengths, and driving angles straight.</figcaption>
+</figure>
+<p>The claw tip has a horizontal offset from the linkage point in my sketch. I subtracted that offset from the target’s horizontal coordinate, then used the distance from the base to the adjusted point to form a triangle. The law of cosines gave me the internal angles, and I used the direction from the base to that point to relate them back to the servo angles.</p>
+<figure class="analysis-figure">
+<a href="assets/robotic-arm/Figure2.webp">
+<img src="assets/robotic-arm/Figure2.webp" alt="Linkage sketch highlighting the triangle and the horizontal and vertical target offsets" loading="lazy">
+</a>
+<figcaption>The highlighted triangle connects the adjusted target coordinates to the known link lengths.</figcaption>
+</figure>
+<details class="stress-details">
+<summary>View My Handwritten Derivation</summary>
+<figure class="analysis-figure">
+<a href="assets/robotic-arm/Figure3.webp">
+<img src="assets/robotic-arm/Figure3.webp" alt="Handwritten inverse kinematics derivation using target offsets and the law of cosines" loading="lazy">
+</a>
+<figcaption>My notes show how I went from the target coordinates to the two driving angles.</figcaption>
+</figure>
+</details>
+</section>
+
+<section id="workspace">
+<h2>Mapping the Workspace</h2>
+<p>I put the equations into MATLAB and checked a grid of candidate points. First I filtered out points that could not form a triangle with the link lengths. Then I removed points whose calculated angles fell outside the servo limits I used in the script. That second check mattered because a point can work on paper and still ask the hardware to turn farther than it can.</p>
+<figure class="analysis-figure">
+<a href="assets/robotic-arm/derivation.webp">
+<img src="assets/robotic-arm/derivation.webp" alt="MATLAB workspace plot showing an irregular reachable region with servo angle limits applied" loading="lazy">
+</a>
+<figcaption>Each blue point passed the geometry and angle-limit checks for the configuration in my MATLAB model. I used the plot to narrow down candidate targets for hardware testing.</figcaption>
+</figure>
+</section>
+
+<section id="control">
+<h2>Putting It on the Robot</h2>
+<p>My teammates worked on the wiring and the overall game logic while I focused on the angle calculations and the Part B Arduino sketch. The sketch carries over the geometry, but the saved version still sends fixed test angles to the servos. On test day, we had trouble with the motor angles and couldn’t verify the pickup and drop-off positions.</p>
+</section>
+
+<section id="lessons">
+<h2>What I’d Change</h2>
+<p>This project taught me that a calculated angle and a servo command are two different things I need to connect through calibration. If I revisited it, I’d check each servo’s zero position, direction, and usable travel on the assembled arm. Then I’d command a few points well inside the predicted workspace and measure where the claw actually lands before trying the full game sequence.</p>
+</section>
+
+<section id="files">
+<h2>Project Files</h2>
+<p>Team project by Rapha Gerard, Breanna Nevarez, and Ashli Sivalls.</p>
+<ul>
+<li><a href="assets/robotic-arm/Inverse%20Kinematic%20Derivations.pdf">Inverse Kinematics Derivation (PDF)</a></li>
+<li><a href="assets/robotic-arm/derivationcode.m" download>MATLAB Workspace Script</a></li>
+<li><a href="assets/robotic-arm/arduino_code_part_b.ino" download>Part B Arduino Test Sketch</a></li>
+</ul>
+</section>
+
+</div>
+</div>
+
+</main>
+
+<footer class="wrap">© <span id="year">2026</span> Rapha Gerard <a href="projects.html">All Projects</a></footer>
+
+</body>
+</html>

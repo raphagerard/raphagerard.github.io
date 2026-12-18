@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadership | Rapha Gerard</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+
+<style>
+/* The role introduction and photo slider share the card header. */
+.list-card-head.leadership-with-photos {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.leadership-slider {
+  min-width: 0;
+}
+
+.leadership-slider img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.leadership-slider [hidden] {
+  display: none;
+}
+
+.leadership-slider-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.leadership-slider-controls button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .list-card-head.leadership-with-photos {
+    grid-template-columns: 1fr;
+  }
+}
+/* Expand the white detail area using the browser's native disclosure control. */
+.leadership-details > summary {
+  padding: 16px clamp(25px, 4vw, 38px);
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.leadership-details > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.leadership-details[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="index.html" aria-label="Rapha Gerard home">RG<span>.</span></a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation">☰</button>
+<div id="links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="leadership.html">Leadership</a><a href="assets/resume.pdf">Resume</a><a href="mailto:rgerard4544@floridapoly.edu">Contact</a>
+</div>
+</nav></header>
+<main id="main">
+<section class="wrap section listing">
+<h1>Leadership</h1>
+<article class="featured list-card">
+<div class="feature-head list-card-head leadership-with-photos">
+<div>
+<p class="eyebrow">AIAA Student Chapter · Jan 2025–present</p>
+<h2>Founder &amp; Chair</h2>
+<p>I founded and currently lead Florida Polytechnic University’s American Institute of Aeronautics and Astronautics (AIAA) Student Chapter with the mission of developing the next generation of aerospace engineers, both technically and professionally. My focus is on cultivating a community that connects students with hands-on engineering projects, industry professionals, career opportunities, and meaningful leadership experiences.</p>
+</div>
+
+<!-- Add more images here. Put hidden on every image after the first. -->
+<div class="leadership-slider" role="group" aria-label="AIAA Student Chapter photos">
+<img src="assets/leadership/aiaa-01.webp" alt="AIAA Student Chapter, photo 1" loading="lazy">
+<img src="assets/leadership/aiaa-02.webp" alt="AIAA Student Chapter, photo 2" loading="lazy" hidden>
+<div class="leadership-slider-controls" hidden>
+<button type="button" data-step="-1">← Previous</button>
+<output aria-live="polite"></output>
+<button type="button" data-step="1">Next →</button>
+</div>
+</div>
+
+</div>
+<details class="leadership-details">
+<summary>More about AIAA leadership</summary>
+<div class="project-entry">
+<p>Since founding the chapter in May 2026, I have grown the organization to 70 members, recruited 15 national AIAA members, and built an executive leadership team focused on establishing a sustainable and soaring aerospace community at Florida Poly.</p>
+
+<ul style="padding-left: 25px; line-height: 1.8;">
+
+<li><strong>Organizational Leadership:</strong> I established the chapter’s organizational structure, operational procedures, strategic objectives, and centralized digital documentation platform through Notion. This will support its long-term growth and sustainment.</li>
+
+<li><strong>Organizational Relationships:</strong> A primary goal for me has been to cultivate a network of relationships within my university's administration, AIAA's Central Florida Section, and external aerospace professionals/companies to provide more opportunities to the student members. I have achieved this through the following:
+
+<ul>
+
+<li>I cultivated relationships with university administration and faculty to strengthen institutional support for the chapter and expand opportunities for students. This has provided members with conference funding and transportation to attend AIAA's SciTech Forum in 2027 at no personal expense.</li>
+
+<li>I developed relations with my AIAA Central Florida Section leadership through monthly meetings for the purpose of working to mutually strengthen our organizations. This has given me the opportunity to collaboratively coordinate with them for events such as SUN 'n FUN 2027.</li>
+
+<li>I created organizational relationships with aerospace professionals from Lockheed Martin, Blue Origin, NOAA, NASA, and more. This has provided guest-speakers, professional connections, industry tours, and professional workshops to our student members.</li>
+
+</ul>
+</li>
+
+<li><strong>Intercollegiate Collaboration:</strong> I established and maintain a regional communication network connecting four AIAA student chapters and more than 700 members. This is with the goal of promoting resource sharing and cross-university collaboration amongst the Central Florida Section of AIAA.</li>
+
+<li><strong>Technical Development:</strong> I championed for hands-on engineering projects through a Perpetual Project Program that will continuously host active projects for students to engage with. This will enable students to apply classroom knowledge to a physical problem and develop practical engineering skills.</li>
+
+<li><strong>Leadership Development Program:</strong> I established a structured Leadership Development Program to mentor future student members into leadership roles within the student chapter. This will ensure continuity of qualified leaders beyond the founding executive board.</li>
+
+<li><strong>Strategic Initiatives:</strong> I am actively coordinating chapter involvement in major aerospace events, including the AIAA SciTech Forum in 2027 and SUN ’n FUN 2027. This will provide student members the opportunity to play an active part of engaging with the larger aerospace community which creates opportunities for them.</li>
+
+</ul>
+</p>
+</div>
+</details>
+</article>
+<article class="featured list-card">
+<div class="feature-head list-card-head leadership-with-photos">
+<div>
+<p class="eyebrow">Student Government Association · Oct 2026–present</p>
+<h2>Senator</h2>
+<p>I serve as an On-Campus Representative in Florida Polytechnic University's Student Government Association, advocating for student interests and contributing to university-wide decision-making. Additionally, I serve on the Auditing & Budgeting Committee, where I help oversee the responsible allocation and management of student funds and assets.</p>
+</div>
+
+<!-- Add more images here. Put hidden on every image after the first. -->
+<div class="leadership-slider" role="group" aria-label="Student Government Association photos">
+<img src="assets/leadership/sga-01.webp" alt="Student Government Association, photo 1" loading="lazy">
+<img src="assets/leadership/sga-02.webp" alt="Student Government Association, photo 2" loading="lazy" hidden>
+<div class="leadership-slider-controls" hidden>
+<button type="button" data-step="-1">← Previous</button>
+<output aria-live="polite"></output>
+<button type="button" data-step="1">Next →</button>
+</div>
+</div>
+
+</div>
+<details class="leadership-details">
+<summary>More about SGA work</summary>
+<div class="project-entry">
+<p>Since joining Florida Poly's Student Government Association, I have been responsible for the asset-auditing of four RSO's to verify inventories and support accountability for student funds. I also evaluate expenditure allocations from a $60,000 reserve with my committee through weekly ABC meetings to ensure RSO's are financially supported to fulfill their roles.</p>
+<ul style="padding-left: 25px; line-height: 1.8;">
+<li><strong>Student Representation:</strong> I represent the interests of on-campus students by communicating their concerns, advocating for their needs, and participating in legislative discussions that affect the student experience on all levels. This creates student representation on matters that matter to many.</li>
+<li><strong>Financial Responsibility:</strong> I evaluate purchase requests and travel requests from a $60,000 reserve with my fellow ABC committee members. This involves discussing with RSO representatives and making decisions that consider the greatest potential benefit to both the student body and the university.</li>
+<li><strong>Organizational Auditing:</strong> I conducted audits of student organizations using RefTab. This verifies inventories, promotes proper recordkeeping, and ensures accountability for university-funded resources.</li>
+<li><strong>Collaborative Decision-Making:</strong> I work alongside my fellow senators and committee members, often engaging in thoughtful discussion over the allocation of resources and the consequences of legislative decisions. This affords me the ability to see from many perspectives than just my own and deal with disagreements professionally and respectfully.</li>
+</div>
+</details>
+</article>
+<article class="featured list-card">
+<div class="feature-head list-card-head leadership-with-photos">
+<div>
+<p class="eyebrow">Florida Polytechnic University · May 2025–present</p>
+<h2>Senior Student Ambassador</h2>
+<p>I serve as a Senior Student Ambassador for Florida Polytechnic University's Office of Admissions, representing the university to prospective students, families, and educators. I support student recruitment through campus tours, administrative operations, and large-scale admissions events.</p>
+</div>
+
+<!-- Add more images here. Put hidden on every image after the first. -->
+<div class="leadership-slider" role="group" aria-label="Senior Student Ambassador photos">
+<img src="assets/leadership/ambassador-01.webp" alt="Senior Student Ambassador, photo 1" loading="lazy">
+<img src="assets/leadership/ambassador-02.webp" alt="Senior Student Ambassador, photo 2" loading="lazy" hidden>
+<div class="leadership-slider-controls" hidden>
+<button type="button" data-step="-1">← Previous</button>
+<output aria-live="polite"></output>
+<button type="button" data-step="1">Next →</button>
+</div>
+</div>
+
+</div>
+<details class="leadership-details">
+<summary>More about student ambassador work</summary>
+<div class="project-entry">
+<p>Since joining Florida Poly's Office of Admissions in May 2025, I have been responsible for representing the university to prospective students and their families, supporting recruitment initiatives, and assisting with daily administrative operations. I work alongside admissions professionals and fellow student ambassadors to ensure that prospective students have an informative, engaging, and welcoming introduction to the university.</p>
+<ul style="padding-left: 25px; line-height: 1.8;">
+<li><strong>Public Representation:</strong> I conduct 90-minute campus tours for groups of up to 30 individuals, communicating my experiences as an engineering student while highlighting the university's academic programs, facilities, and opportunities. This requires adaptability in my communication, as each audience brings different backgrounds, interests, and expectations. As such, I have contributed to the 35% increase in total student enrollment at Florida Polytechnic University.</li>
+<li><strong>Administrative Operations:</strong> I support the daily operations of the Office of Admissions through prospective student outreach, enrollment recordkeeping, orientation registration tracking, and office inventory management. This involves frequent utilization of Microsoft Excel, Word, PowerPoint, and Teams to organize information. This provides support for the departmental operations of both admissions and financial aid.</li>
+<li><strong>Event Logistics & Coordination:</strong> I assist in the execution of large-scale university recruitment events, including Phoenix Discovery Day, which welcomes approximately 150 prospective students and their families, and also Counselor Day, which brings approximately 150 high school counselors from across the nation to campus. These events require effective communication, adaptability, and coordination amongst fellow student ambassadors and admissions staff. My contributions have assisted in smooth experience for visiting guests.</li>
+<li><strong>Interpersonal Communication:</strong> I regularly engage with individuals from diverse backgrounds, addressing their questions and concerns while also establishing meaningful connections. This gives me the opportunity to better understand different perspectives, adapt my communication style, be flexible in any situation, and represent an institution with professionalism and authenticity. These contributions have influenced countless students to attend Florida Poly.</li>
+<li><strong>Team Leadership & Development:</strong> As a Senior Student Ambassador, I am entrusted with additional responsibilities involving the training and mentorship of newly hired student ambassadors. I familiarize them with departmental procedures, demonstrate professional expectations, and provide opportunities for them to shadow me during campus tours as they develop their own communication styles. I also assist in delegating responsibilities and coordinating team efforts to ensure the effective execution of admissions operations and events. This has further developed my ability to lead by example, communicate expectations, and foster confidence and autonomy in others.</li>
+</div>
+</details>
+</article>
+</section>
+</main>
+<footer class="wrap">© <span id="year">2026</span> Rapha Gerard <a href="mailto:rgerard4544@floridapoly.edu">Email</a></footer>
+<script>
+document.querySelectorAll('.leadership-slider').forEach(slider => {
+  const photos = Array.from(slider.querySelectorAll('img'));
+  const controls = slider.querySelector('.leadership-slider-controls');
+  const counter = controls.querySelector('output');
+  let current = 0;
+
+  if (photos.length < 2) return;
+
+  function showPhoto(index) {
+    current = (index + photos.length) % photos.length;
+    photos.forEach((photo, position) => {
+      photo.hidden = position !== current;
+    });
+    counter.textContent = `${current + 1} / ${photos.length}`;
+  }
+
+  controls.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => {
+      showPhoto(current + Number(button.dataset.step));
+    });
+  });
+
+  showPhoto(0);
+  controls.hidden = false;
+});
+</script>
+</body>
+</html>

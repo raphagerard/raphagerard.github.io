@@ -1,0 +1,117 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Falcon 9 Ascent Simulation | Rapha Gerard</title>
+<meta name="description" content="An idealized vertical ascent and coast simulation in MATLAB and Simulink.">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="index.html" aria-label="Rapha Gerard home">RG<span>.</span></a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation">☰</button>
+<div id="links">
+<a href="index.html">Home</a>
+<a href="projects.html">Projects</a>
+<a href="leadership.html">Leadership</a>
+<a href="assets/resume.pdf">Resume</a>
+<a href="mailto:rgerard4544@floridapoly.edu">Contact</a>
+</div>
+</nav>
+</header>
+
+<main id="main">
+
+<section class="wrap section project-hero">
+<a class="back" href="projects.html">← All Projects</a>
+<p class="eyebrow">Mechanical Lab Design II / Team Project / April 2026</p>
+<h1>Falcon 9 <span>Ascent Simulation</span></h1>
+<p class="intro">My teammate and I built a Simulink model to see what happens when a rocket keeps producing the same thrust as it gets lighter. We followed an idealized vertical launch from liftoff through engine cutoff and up to its highest point.</p>
+<div class="tags"><span>MATLAB</span><span>Simulink</span><span>Flight Dynamics</span><span>Numerical Integration</span></div>
+</section>
+
+<div class="wrap case-layout">
+<aside aria-label="Case study sections">
+<a href="#model">Building the Model</a>
+<a href="#plots">Reading the Plots</a>
+<a href="#lessons">What I Learned</a>
+<a href="#files">Project Files</a>
+</aside>
+
+<div class="case-body">
+<section id="model">
+<h2>Building the Model</h2>
+<p>We started with a fuel-tank model that tracked the remaining propellant during a 180-second burn. The assignment gave us 475,000 kg of propellant and an empty mass of 25,000 kg. In Simulink, we limited the fuel integrator so the remaining mass could reach zero and stay there. A step block shut off thrust at the scheduled end of the burn.</p>
+<p>What helped me was following the signals from left to right. We added the remaining propellant to the empty mass, divided thrust by that total mass, and subtracted gravity. One integrator turned acceleration into velocity. A second turned velocity into altitude.</p>
+<div class="callout">
+<p><strong>Vertical force balance:</strong> <code>a = T / m − g</code></p>
+<p>The model assumes straight-up motion, constant gravity of 9.81 m/s², and zero aerodynamic drag. The thrust stays constant during the burn, then drops to zero at cutoff.</p>
+</div>
+<figure class="analysis-figure">
+<a href="assets/ascent/Simulink.webp">
+<img src="assets/ascent/Simulink.webp" alt="Simulink blocks for remaining fuel, thrust, acceleration, velocity, and altitude" loading="lazy">
+</a>
+<figcaption>The Simulink model follows the mass and thrust signals into the force balance, then integrates acceleration and velocity in sequence.</figcaption>
+</figure>
+</section>
+
+<section id="plots">
+<h2>Reading the Plots</h2>
+<h3>Acceleration Rises as Mass Falls</h3>
+<p>The acceleration plot made the effect of changing mass easy to see. Thrust is constant during the burn, but it acts on less mass as the propellant is used up. The acceleration rises more sharply near cutoff because the same thrust is divided by a much smaller mass. At 180 seconds it drops to −9.81 m/s², the model’s coast acceleration.</p>
+<figure class="analysis-figure">
+<a href="assets/ascent/Acceleration.webp">
+<img src="assets/ascent/Acceleration.webp" alt="Acceleration rises during the burn and drops to a constant negative value at cutoff" loading="lazy">
+</a>
+<figcaption>Acceleration responds immediately when the model switches off thrust.</figcaption>
+</figure>
+<h3>Velocity Peaks at Engine Cutoff</h3>
+<p>The model reached about <strong>7,344 m/s</strong> at cutoff. Velocity was still positive after thrust went to zero, so the rocket kept climbing. The straight descending line on the velocity plot reflects constant downward acceleration during the coast.</p>
+<figure class="analysis-figure">
+<a href="assets/ascent/Velocity.webp">
+<img src="assets/ascent/Velocity.webp" alt="Velocity peaks around 180 seconds and crosses zero near 930 seconds" loading="lazy">
+</a>
+<figcaption>The zero crossing marks the end of the climb in this vertical model.</figcaption>
+</figure>
+<h3>Altitude Peaks Later</h3>
+<p>The altitude plot peaks at about <strong>3,051 km</strong>, near <strong>930 seconds</strong>. I checked the timing using the coast segment: dividing the burnout velocity by 9.81 m/s² gives roughly 749 seconds to slow to zero. Adding the 180-second burn puts apogee near 929 seconds, consistent with the plot.</p>
+<figure class="analysis-figure">
+<a href="assets/ascent/Altitude.webp">
+<img src="assets/ascent/Altitude.webp" alt="Altitude continues rising after cutoff and peaks near 3,051 kilometers" loading="lazy">
+</a>
+<figcaption>The altitude curve flattens as upward velocity approaches zero.</figcaption>
+</figure>
+</section>
+
+<section id="lessons">
+<h2>What I Learned</h2>
+<p>Reading the three plots together helped me connect the math to the motion. The acceleration switches at cutoff, the velocity gradually falls to zero, and the altitude keeps increasing until that zero crossing. Each plot tells me something different about the same event.</p>
+<p>The large peak acceleration and high apogee are outputs of the assignment’s simplified model. If I revisited it, I’d compare the powered portion with a closed-form calculation under the same assumptions, then test how drag and altitude-dependent gravity change the results.</p>
+</section>
+
+<section id="files">
+<h2>Project Files</h2>
+<p>Team project by Rapha Gerard and Mekhi Powell.</p>
+<ul>
+<li><a href="assets/ascent/Falcon%209%20Project%20Report.pdf">Falcon 9 Project Report (PDF)</a></li>
+<li><a href="assets/ascent/falcon9simulinkmodel.slx" download>Simulink Model</a></li>
+</ul>
+</section>
+
+</div>
+</div>
+
+</main>
+
+<footer class="wrap">© <span id="year">2026</span> Rapha Gerard <a href="projects.html">All Projects</a></footer>
+
+</body>
+</html>

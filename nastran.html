@@ -1,0 +1,249 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aerospace Structural Analysis | Rapha Gerard</title>
+<meta name="description" content="FEMAP and NX Nastran wing structural modeling: element selection, local axes, loading, displacement, and internal-force interpretation.">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="index.html" aria-label="Rapha Gerard home">RG<span>.</span></a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation">☰</button>
+<div id="links">
+<a href="index.html">Home</a>
+<a href="projects.html">Projects</a>
+<a href="leadership.html">Leadership</a>
+<a href="assets/resume.pdf">Resume</a>
+<a href="mailto:rgerard4544@floridapoly.edu">Contact</a>
+</div>
+</nav>
+</header>
+
+<main id="main">
+
+<section class="wrap section project-hero">
+<a class="back" href="projects.html">← All projects</a>
+<p class="eyebrow">Aerospace structures / Academic project / April 2026</p>
+<h1>Aerospace <span>Structural Analysis</span></h1>
+<p class="intro">I built an idealized wing in FEMAP and ran it in NX Nastran to see how the structure moved under load and where the spars saw higher stress.</p>
+<div class="tags"><span>FEMAP</span><span>NX Nastran</span><span>Structural Modeling</span><span>Finite Element Analysis</span>
+</div>
+<dl class="project-facts">
+<div>
+<dt>My Work</dt>
+<dd>Model development and structural analysis</dd>
+</div>
+<div>
+<dt>Focus</dt>
+<dd>Member behavior, deformation, and load transfer</dd>
+</div>
+<div>
+<dt>Current stage</dt>
+<dd>Initial analysis complete</dd>
+</div>
+</dl>
+</section>
+
+<div class="wrap case-layout">
+
+<aside aria-label="Case study sections">
+<a href="#problem">How Does the Structure Carry Load?</a>
+<a href="#model">The Initial Inputs</a>
+<a href="#outputs">Different Plots Answer Different Questions</a>
+<a href="#lessons">What I'd Change</a>
+<a href="#documents">Project Files</a>
+</aside>
+
+<div class="case-body">
+
+<section id="problem">
+<h2>How Does the Structure Carry Load?</h2>
+<p>I wanted to see what happened after I applied a load to the wing. Where would it move the most? How would the two spars respond? To answer those questions, I built a finite element model, assigned material and section properties, and set up the loads and supports.</p>
+<p>I used beams and rods because the different parts of the wing had different jobs. Once I had a first run, I looked at displacement, rotation, and stress plots to connect what I saw back to the way I built the model.</p>
+</section>
+
+<section id="model">
+<h2>The Initial Inputs</h2>
+<h3>Element Representation</h3>
+<p>I used beam elements for the spars so the model could account for bending. For members I treated as carrying load along their length, I used rod elements. That choice mattered because it determined which motions each member could resist in the model.</p>
+
+<h3>Material, Section, and Local Axes</h3>
+<p>After assigning the materials and cross-sections, I had to tell FEMAP how each beam section was oriented. I found it helpful to look at the local axes alongside the section view. Together, they tell me how the section is positioned and give me a reference for reading the bending results.</p>
+
+<h3>Loads and Constraints</h3>
+<p>I applied distributed loads along the spars and defined which motions the supports restrained. The load arrows helped me check where the load was applied and which way it pointed. I also needed to keep track of the restraints, since they affect how the wing can move and where the reactions develop.</p>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Nodes.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Nodes.webp" alt="Node Layout" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 1. Node layout.</strong> Node labels locate the connection and interpolation points in the finite element model. <a href="assets/nastran/Nodes.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Elements.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Elements.webp" alt="Element Layout" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 2. Element layout.</strong> Element labels distinguish the longitudinal beam discretization from the connecting members.<a href="assets/nastran/Elements.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Orientation Vector.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Orientation Vector.webp" alt="Beam Orientation" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 3. Beam orientation.</strong> The orientation vector display establishes local beam directions. Local axes must be interpreted together with section geometry when reviewing bending stresses. <a href="assets/nastran/Orientation Vector.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Fiber Thickness.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Fiber Thickness.webp" alt="Displayed Beam Sections" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 4. Displayed beam sections.</strong> This expanded section view shows the geometry associated with the beam line elements.<a href="assets/nastran/Fiber Thickness.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Distributed Loads.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Distributed Loads.webp" alt="Distributed Loading" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 5. Distributed loading.</strong> The applied load display shows loading along the longitudinal members. Load directions and distributions define the forcing used for this analysis. <a href="assets/nastran/Distributed Loads.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<div class="callout">
+<strong>From Mechanics to the Solver</strong>
+<p>Finite element analysis uses the same fundamental principles of mechanics that we apply in hand calculations, but allows us to analyze more complex structures. For a linear static analysis, NASTRAN uses the equation <code>[K]{u} = {F}</code>, which relates the stiffness of the structure to its displacements and applied forces. Once the loads and boundary conditions are defined, NASTRAN solves for the displacements and uses those results to calculate internal forces and stresses throughout the wing.</p>
+</div>
+</section>
+
+<section id="outputs">
+<h2>Different Plots Answer Different Questions</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Engineering Interpretation</th>
+<th>Interpretation Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Translation</td>
+<td>Magnitude of Nodal Displacement; helps reveal the overall deformation pattern.</td>
+<td>Read the units and deformation scale. Magnitude alone does not show direction.</td>
+</tr>
+<tr>
+<td>Rod Axial Force</td>
+<td>Axial load carried by rod members.</td>
+<td>Confirm the element sign convention before assigning tension or compression.</td>
+</tr>
+<tr>
+<td>Beam Axial Force</td>
+<td>Axial contribution to beam-member loading.</td>
+<td>Distinguish axial response from bending contributions.</td>
+</tr>
+<tr>
+<td>Combined Beam Stress</td>
+<td>Normal stress combining axial and bending effects at reported section locations.</td>
+<td>Check local axes, section locations, end A/B, and units.</td>
+</tr>
+<tr>
+<td>Constraint Forces</td>
+<td>Reactions associated with constrained degrees of freedom.</td>
+<td>Review the full applied-load and reaction system when checking equilibrium.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Directional Deformation and Rotation</h3>
+<p>I read T1 and T2 as signed displacement components and R1 as rotation about the first output axis. I used the plots to compare how the two spars responded along the span. The screenshots don’t show the full unit system, so I focused on the patterns rather than quoting the contour values.</p>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Translation in Y.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Translation in Y.webp" alt="Y-direction translation (T2)" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 6. Y-direction translation (T2).</strong> This plot shows signed T2 translation, not total displacement magnitude. The displayed deformation scale is separate from the displacement values. Different values along the two longitudinal members reveal a nonuniform directional response. <a href="assets/nastran/Translation in Y.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Translation in X.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Translation in X.webp" alt="X-direction translation (T1)" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 7. X-direction translation (T1).</strong> This plot shows signed T1 translation. The negative values indicate motion in the negative output-coordinate direction; they are not negative displacement magnitudes. <a href="assets/nastran/Translation in X.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Rotation in X.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Rotation in X.webp" alt="X-axis rotation (R1)" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 8. X-axis rotation (R1).</strong> R1 is a rotational degree of freedom rather than a translation. The two longitudinal members show different rotation distributions. This is useful for examining coupled member response, but R1 alone does not establish a section twist angle. <a href="assets/nastran/Rotation in X.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<h3>Section stress at Both Element Ends</h3>
+<p>I checked the maximum and minimum combined normal stress at both ends of the beam elements. What helped was reading the legend and the A or B label together. A and B identify the ends of each element, and the plots use separate color scales.</p>
+
+<details class="stress-details" open>
+<summary>Compare All Four Beam Stress Results</summary>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Max Combined Stress on Cross-Section with Values for Left Side of Elements.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Max Combined Stress on Cross-Section with Values for Left Side of Elements.webp" alt="Maximum combined normal stress — end A" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 9. Maximum combined normal stress — end A.</strong> The FEMAP criterion identifies this as Beam EndA Max Comb Stress. End A is an element endpoint label, not a universal left-hand side of the wing. <a href="assets/nastran/Max Combined Stress on Cross-Section with Values for Left Side of Elements.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Min Combined Stress on Cross-Section with Values for Left Side of Elements.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Min Combined Stress on Cross-Section with Values for Left Side of Elements.webp" alt="Minimum combined normal stress — end A" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 10. Minimum combined normal stress — end A.</strong> Beam EndA Min Comb Stress complements the maximum result by showing the minimum normal stress reported across the section at end A. <a href="assets/nastran/Min Combined Stress on Cross-Section with Values for Left Side of Elements.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Max Combined Stress on the Cross-Section with Values for Right Side of Elements.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Max Combined Stress on the Cross-Section with Values for Right Side of Elements.webp" alt="Maximum combined normal stress — end B" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 11. Maximum combined normal stress — end B.</strong> Beam EndB Max Comb Stress reports the corresponding section extreme at the other element endpoint. Each plot uses its own color legend; matching colors across plots do not necessarily indicate equal stress. <a href="assets/nastran/Max Combined Stress on the Cross-Section with Values for Right Side of Elements.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+<figure class="analysis-figure">
+<a href="assets/nastran/Min Combined Stress on the Cross-Section with Values for Right Side of Elements.webp" target="_blank" rel="noopener">
+<img src="assets/nastran/Min Combined Stress on the Cross-Section with Values for Right Side of Elements.webp" alt="Minimum combined normal stress — end B" loading="lazy" width="2048" height="1040">
+</a>
+<figcaption><strong>Figure 12. Minimum combined normal stress — end B.</strong> Beam EndB Min Comb Stress completes the endpoint comparison. These signed normal-stress extrema are distinct from a von Mises equivalent stress and do not directly establish a safety factor. <a href="assets/nastran/Min Combined Stress on the Cross-Section with Values for Right Side of Elements.webp" target="_blank" rel="noopener">Open full-resolution image ↗</a></figcaption>
+</figure>
+
+</details>
+
+<p>The T2 plot let me compare vertical movement along and between the spars. Looking at T1 and R1 alongside it gave me a better sense of the motion the model predicted. The stress plots gave me a separate way to see which beam sections I’d want to look at more closely.</p>
+</section>
+
+<section id="lessons">
+<h2>What I'd Change</h2>
+<p>What I took away from this project was how much of the analysis happens before I hit Run. A contour can look convincing, but to explain it I need to know which members carry load, how their sections are oriented, and how the supports hold the structure.</p>
+<p>When I revisit the model, I’ll start by checking that the applied loads and reactions balance in force and moment. Then I’ll compare the predicted support reactions and cable forces with my hand calculations. That will give me a clearer basis for deciding how much confidence to put in the first run.</p>
+</section>
+
+<section id="documents">
+<h2>Project Files</h2>
+<p>I documented the model setup and the first set of results in my course report. The figures on this page show the steps I used to go from the wing geometry and applied loads to the solver outputs.</p>
+<p>Click any figure to see the original FEMAP labels. These plots are from my initial run, and I still plan to check the numerical results against my hand calculations.</p>
+</section>
+
+</div>
+</div>
+
+</main>
+
+<footer class="wrap">© <span id="year">2026</span> Rapha Gerard <a href="projects.html">All Projects</a></footer>
+
+</body>
+</html>

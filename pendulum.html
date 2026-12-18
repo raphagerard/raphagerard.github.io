@@ -1,0 +1,118 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inverted Pendulum PID Control | Rapha Gerard</title>
+<meta name="description" content="A MATLAB case study on modeling an inverted pendulum and testing PID angle control.">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="index.html" aria-label="Rapha Gerard home">RG<span>.</span></a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation">?</button>
+<div id="links">
+<a href="index.html">Home</a>
+<a href="projects.html">Projects</a>
+<a href="leadership.html">Leadership</a>
+<a href="assets/resume.pdf">Resume</a>
+<a href="mailto:rgerard4544@floridapoly.edu">Contact</a>
+</div>
+</nav>
+</header>
+
+<main id="main">
+
+<section class="wrap section project-hero">
+<a class="back" href="projects.html">← All Projects</a>
+<p class="eyebrow">Control Systems / Academic Project / 2026</p>
+<h1>Inverted Pendulum <span>PID Control</span></h1>
+<p class="intro">I built a MATLAB model of a pendulum on a moving cart to see what it would take to keep it upright. I started with a simpler second-order system, then used what I learned about feedback to test how the pendulum responded to a push.</p>
+<div class="tags"><span>MATLAB</span><span>PID Control</span><span>Nonlinear Dynamics</span><span>Numerical Integration</span></div>
+</section>
+
+<div class="wrap case-layout">
+<aside aria-label="Case study sections">
+<a href="#model">Building the Model</a>
+<a href="#results">Reading the Results</a>
+<a href="#lessons">What I Learned</a>
+<a href="#files">Project Files</a>
+</aside>
+
+<div class="case-body">
+
+<section id="model">
+<h2>Building the Model</h2>
+<h3>Parts A and B | Starting With a Second-Order System</h3>
+<p>I first used <code>ode45</code> to see how a second-order system responded to a unit step. It overshot the final value before settling. In Part B, I used the same plant dynamics but changed the input to a PID command that updated every millisecond. That gave me a way to see how adding feedback changed the response before working with the pendulum.</p>
+<figure class="analysis-figure">
+<a href="assets/pendulum/Part%20A.webp">
+<img src="assets/pendulum/Part%20A.webp" alt="Uncontrolled second-order step response overshooting and settling at one" loading="lazy">
+</a>
+<figcaption>Part A. The plant responds to a fixed unit-step input.</figcaption>
+</figure>
+<figure class="analysis-figure">
+<a href="assets/pendulum/Part%20B.webp">
+<img src="assets/pendulum/Part%20B.webp" alt="Position response with PID control overshooting the reference and then settling" loading="lazy">
+</a>
+<figcaption>Part B. The PID response rises faster and overshoots more in this run. That tradeoff is visible even though both plots settle near one.</figcaption>
+</figure>
+
+<h3>Part C | Modeling the Cart and Pendulum</h3>
+<p>The pendulum model tracks cart position and velocity, plus pendulum angle and angular velocity. Those motions are coupled. The force on the cart affects the pendulum’s rotation, and the swinging pendulum affects the cart. I solved for both accelerations together, then let <code>ode45</code> step the four states forward in time.</p>
+<p>In my model the upright position is π radians. I started the free-response run at 3.2 radians, just off upright, and applied no control force. That small offset was enough for the angle to move far from π over the five-second run.</p>
+<figure class="analysis-figure">
+<a href="assets/pendulum/Part%20C.webp">
+<img src="assets/pendulum/Part%20C.webp" alt="Uncontrolled pendulum angle moves far from the upright position over five seconds" loading="lazy">
+</a>
+<figcaption>Part C. The free response shows why a small initial angle error matters at the upright position.</figcaption>
+</figure>
+</section>
+
+<section id="results">
+<h2>Reading the Results</h2>
+<h3>Part D | Recovering After a Push</h3>
+<p>I used the difference between the upright reference and the current angle as the feedback error: <code>e = π − θ</code>. The proportional term responds to the current error, the integral term to accumulated error, and the derivative term to how quickly it changes. In the pendulum runs, I used gains of <strong>K<sub>p</sub> = 150</strong>, <strong>K<sub>i</sub> = 2</strong>, and <strong>K<sub>d</sub> = 25</strong>. The controller updated every 5 ms and its force was held constant while MATLAB integrated that interval.</p>
+<p>I compared runs starting slightly off upright with the controller off and on. For a separate disturbance test, I started at π and programmed a 10 N force pulse on the cart from 1.0 to 1.1 seconds. The angle briefly peaked near 3.174 radians, roughly 1.8° from upright, then returned close to the reference in the simulation.</p>
+<figure class="analysis-figure">
+<a href="assets/pendulum/Part%20D.webp">
+<img src="assets/pendulum/Part%20D.webp" alt="A brief disturbance moves the pendulum angle above pi before it returns close to the reference" loading="lazy">
+</a>
+<figcaption>Part D. The angle plot shows recovery after a short force pulse. The cart position and control effort are available in the MATLAB output.</figcaption>
+</figure>
+</section>
+
+<section id="lessons">
+<h2>What I Learned</h2>
+<p>What clicked for me was that the cart is how I control the angle. The controller reads the pendulum angle and moves the cart to bring the pendulum back toward upright. Since the feedback error is based on angle alone, I’d also look at how far the cart travels and how much force the controller demands before calling the response practical.</p>
+<p>If I revisited it, I’d rerun the same cases with a force limit and a finite track length. That would show whether the controller can recover when the cart has real limits on how hard and how far it can move.</p>
+</section>
+
+<section id="files">
+<h2>Project Files</h2>
+<p>Run Part D with <code>pendulumSim.m</code> in the same MATLAB folder.</p>
+<ul>
+<li><a href="assets/pendulum/partA.m" download>Part A — Step Response</a></li>
+<li><a href="assets/pendulum/partB.m" download>Part B — Second-Order PID Control</a></li>
+<li><a href="assets/pendulum/partC.m" download>Part C — Free Pendulum Response</a></li>
+<li><a href="assets/pendulum/partD.m" download>Part D — Pendulum Control Scenarios</a></li>
+<li><a href="assets/pendulum/pendulumSim.m" download>Shared Pendulum Simulation Function</a></li>
+</ul>
+</section>
+
+</div>
+</div>
+
+</main>
+
+<footer class="wrap">© <span id="year">2026</span> Rapha Gerard <a href="projects.html">All Projects</a></footer>
+
+</body>
+</html>
